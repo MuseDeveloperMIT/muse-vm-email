@@ -16,8 +16,8 @@
    sem ler nem enviar nada e avisa o dono. */
 
 const CONTAS_PADRAO = [
-  { id: "o-sul-catarinense", nome: "O Sul Catarinense", email: "redacao.osulcatarinense@gmail.com", confirmada: false },
-  { id: "the-radar-ledger", nome: "The Radar Ledger", email: "theradarledger@gmail.com", confirmada: false }
+  { id: "projeto-a", nome: "Projeto A", email: "redacao@exemplo.com", confirmada: false },
+  { id: "projeto-b", nome: "Projeto B", email: "contato@exemplo.com", confirmada: false }
 ];
 const PASTAS = [
   ["entrada", "📥 Caixa de entrada"], ["enviados", "📤 Enviados"],
