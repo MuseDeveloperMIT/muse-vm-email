@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E-mail da VM — contas editoriais</title>
+<meta name="description" content="App leve de e-mail para dentro da VM do Muse: somente contas editoriais configuráveis, sem senha no app; sincronização automática pelo agente na sessão já logada do navegador interno do Muse.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topo">
+  <div>
+    <h1>✉️ E-mail da VM</h1>
+    <p>Somente contas editoriais configuráveis. Sem senha no app: a sincronização é automática — o agente do Muse lê e envia sozinho na sessão já logada do navegador interno e entrega as mensagens aqui.</p>
+  </div>
+  <div class="acoes-topo">
+    <button id="btn-sync" type="button">↻ Sincronizar agora</button>
+    <button id="btn-novo" type="button" class="primario">✎ Escrever</button>
+  </div>
+</header>
+
+<main class="layout">
+  <aside class="coluna contas" aria-label="Contas e pastas">
+    <h2>Contas editoriais</h2>
+    <ul id="lista-contas" class="lista"></ul>
+    <button id="btn-add-conta" type="button" class="fantasma">+ Adicionar conta editorial</button>
+
+    <h2>Pastas</h2>
+    <ul id="lista-pastas" class="lista"></ul>
+
+    <label class="filtro"><input type="checkbox" id="so-nao-lidos"> Somente não lidos</label>
+
+    <h2>Sincronização automática</h2>
+    <p class="nota">O agente do Muse sincroniza sozinho com o login do navegador interno, sem senha no app e sem conector externo, e manda as mensagens para cá automaticamente. Se pedir senha ou a sessão for de outra conta, ele para e avisa.</p>
+    <label class="filtro"><input type="checkbox" id="sync-auto" checked> Sincronizar automaticamente</label>
+    <label class="filtro">A cada
+      <select id="sync-intervalo">
+        <option value="5">5 min</option>
+        <option value="15" selected>15 min</option>
+        <option value="30">30 min</option>
+        <option value="60">1 hora</option>
+      </select>
+    </label>
+    <p id="sync-estado" class="nota" role="status"></p>
+    <button id="btn-exportar-fila" type="button" class="fantasma">Exportar fila do agente (JSON)</button>
+    <label class="fantasma arquivo">Importar mensagens do agente
+      <input type="file" id="importar" accept="application/json" hidden>
+    </label>
+  </aside>
+
+  <section class="coluna mensagens" aria-label="Mensagens">
+    <input id="busca" type="search" placeholder="Buscar por remetente, assunto ou texto…" aria-label="Buscar mensagens">
+    <p id="status" class="nota" role="status"></p>
+    <ul id="lista-mensagens" class="lista mensagens-lista"></ul>
+  </section>
+
+  <section class="coluna leitura" aria-label="Leitura">
+    <article id="leitura" class="cartao vazio">
+      <h2>Nenhuma mensagem aberta</h2>
+      <p>A sincronização automática traz a caixa de entrada das contas editoriais sozinha; você também pode importar o JSON devolvido pelo agente.</p>
+    </article>
+  </section>
+</main>
+
+<dialog id="dlg-escrever">
+  <form method="dialog" id="form-escrever">
+    <h2 id="titulo-escrever">Nova mensagem</h2>
+    <label>Conta editorial
+      <select id="campo-conta" required></select>
+    </label>
+    <label>Para <input id="campo-para" type="email" required placeholder="destinatario@exemplo.com"></label>
+    <label>Assunto <input id="campo-assunto" required></label>
+    <label>Texto <textarea id="campo-texto" rows="9" required></textarea></label>
+    <p class="nota">Nada é enviado daqui: ao confirmar, o pedido entra na fila automática do agente, que envia sozinho na sessão já logada do navegador interno, somente após a sua confirmação do texto exato.</p>
+    <div class="acoes">
+      <button value="cancelar" formnovalidate>Cancelar</button>
+      <button id="btn-revisar" value="revisar" class="primario">Revisar e confirmar</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlg-confirmar">
+  <h2>Confirmar envio pelo agente</h2>
+  <pre id="confirmacao-texto"></pre>
+  <div class="acoes">
+    <button id="btn-voltar" type="button">Voltar e editar</button>
+    <button id="btn-confirmar-envio" type="button" class="primario">Confirmar: enfileirar envio</button>
+  </div>
+</dialog>
+
+<footer>
+  <p>App leve para a VM do Muse · contas editoriais apenas · nenhuma senha é pedida, guardada ou exibida.</p>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>
