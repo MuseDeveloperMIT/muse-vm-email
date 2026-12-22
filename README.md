@@ -8,8 +8,10 @@ Um app de e-mail leve para rodar **dentro da VM do Muse**, feito para equipes de
 
 ## Como funciona
 
+> **Nada embutido:** nenhum login, conta ou dado de quem publicou vem no app. Todas as contas, dados e configurações são inseridos pela equipe que usará o projeto, no uso.
+
 - **Descoberta automática na instalação** — quando o usuário instala/abre o app na VM do Muse dele, o agente do Muse **procura automaticamente todos os e-mails logados nos navegadores do Muse** (sessões já logadas do navegador interno), **sem ler senha ou código**, e lista as contas encontradas no app. **Nada sincroniza antes da confirmação**: o dono marca quais contas são dele e devem entrar — consentimento dele, contas dele — e só as **confirmadas** passam a sincronizar automaticamente. Conta encontrada e não confirmada nunca é lida.
-- **Contas editoriais configuráveis por usuário** — vem com dois exemplos (`redacao.osulcatarinense@gmail.com` e `theradarledger@gmail.com`, aguardando confirmação); troque ou adicione as da sua editora pelo botão “Adicionar conta editorial”. E-mail pessoal nunca entra.
+- **Contas editoriais configuráveis por usuário** — vem com dois exemplos (`redacao@exemplo.com` e `contato@exemplo.com`, aguardando confirmação); troque ou adicione as da sua editora pelo botão “Adicionar conta editorial”. E-mail pessoal nunca entra.
 - **Sincronização automática com o login do navegador interno** — das contas confirmadas, o agente do Muse lê e envia **sozinho e automaticamente**, no intervalo editável pelo usuário na interface (presets 5/15/30/60 min ou campo livre em minutos, de 1 a 1440; padrão 15 — o tempo escolhido fica salvo e é respeitado pelo agente), e **manda as mensagens para o app sem clique**. Sem senha no app e **sem conector externo**.
 - **Sem senha, nunca** — o app não pede, não guarda e não exibe senha ou código. Quem lê e envia é o **agente do Muse**, na sessão do navegador interno que já está logada nas contas editoriais.
 - **Fila automática do agente** — sincronizações periódicas e cada envio confirmado entram sozinhos numa fila local (um pedido de sincronização pendente por vez, sem inchar). O agente executa na sessão logada e entrega as mensagens ao app gravando `mensagens-agente.json` ao lado do app — importado automaticamente — ou chamando `window.EmailVM.entregarMensagens(json)`. A fila também é exportável em JSON (`fila-agente-email-vm.json`) e legível via `window.EmailVM.obterFila()`.
@@ -58,11 +60,11 @@ Depois da confirmação, deixar a sincronização automática ligada: em ciclo p
   "mensagens": [
     {
       "id": "id-unico-da-mensagem",
-      "contaId": "o-sul-catarinense",
+      "contaId": "projeto-a",
       "pasta": "entrada",
       "de": "Nome do remetente",
       "deEmail": "remetente@exemplo.com",
-      "para": "redacao.osulcatarinense@gmail.com",
+      "para": "redacao@exemplo.com",
       "assunto": "Assunto",
       "texto": "Corpo em texto puro",
       "data": "2026-12-22 17:30",

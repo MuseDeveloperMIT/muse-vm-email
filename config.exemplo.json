@@ -2,15 +2,15 @@
   "contasEditoriais": [
     {
       "confirmada": false,
-      "email": "redacao.osulcatarinense@gmail.com",
-      "id": "o-sul-catarinense",
-      "nome": "O Sul Catarinense"
+      "email": "redacao@exemplo.com",
+      "id": "projeto-a",
+      "nome": "Projeto A"
     },
     {
       "confirmada": false,
-      "email": "theradarledger@gmail.com",
-      "id": "the-radar-ledger",
-      "nome": "The Radar Ledger"
+      "email": "contato@exemplo.com",
+      "id": "projeto-b",
+      "nome": "Projeto B"
     }
   ],
   "descobertaAutomatica": {
