@@ -1,0 +1,5 @@
+.DS_Store
+*.log
+fila-agente-email-vm.json
+mensagens-agente.json
+contas-descobertas.json
