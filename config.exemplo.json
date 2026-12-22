@@ -1,1 +1,39 @@
-{"contasEditoriais":[{"email":"redacao.osulcatarinense@gmail.com","id":"o-sul-catarinense","nome":"O Sul Catarinense"},{"email":"theradarledger@gmail.com","id":"the-radar-ledger","nome":"The Radar Ledger"}],"observacao":"Somente contas editoriais, configuraveis por usuario. Nenhuma senha aqui: leitura e envio automaticos pelo agente do Muse na sessao ja logada do navegador interno.","sincronizacao":{"automatica":true,"entrega":"o agente do Muse de cada usuario manda as mensagens sozinho para o app (mensagens-agente.json ao lado do app ou window.EmailVM.entregarMensagens)","fonte":"sessao ja logada do navegador interno do Muse","intervaloMin":15,"pararSePedirSenhaOuOutraConta":true,"semConectorExterno":true,"semSenhaNoApp":true}}
+{
+  "contasEditoriais": [
+    {
+      "confirmada": false,
+      "email": "redacao.osulcatarinense@gmail.com",
+      "id": "o-sul-catarinense",
+      "nome": "O Sul Catarinense"
+    },
+    {
+      "confirmada": false,
+      "email": "theradarledger@gmail.com",
+      "id": "the-radar-ledger",
+      "nome": "The Radar Ledger"
+    }
+  ],
+  "descobertaAutomatica": {
+    "confirmacaoDoDonoObrigatoria": true,
+    "entrega": "o agente entrega so a lista ao app (contas-descobertas.json ao lado do app ou window.EmailVM.entregarContasDescobertas)",
+    "fonte": "sessoes logadas dos navegadores do Muse",
+    "naPrimeiraAbertura": true,
+    "pararSePedirSenha": true,
+    "semLerSenhaOuCodigo": true,
+    "sincronizarSomenteConfirmadas": true
+  },
+  "observacao": "Somente contas editoriais, configuraveis por usuario. Na instalacao, o app procura automaticamente os e-mails logados nos navegadores do Muse e o dono confirma quais sincronizar. Nenhuma senha aqui.",
+  "sincronizacao": {
+    "automatica": true,
+    "entrega": "o agente do Muse de cada usuario manda as mensagens sozinho para o app (mensagens-agente.json ao lado do app ou window.EmailVM.entregarMensagens)",
+    "fonte": "sessao ja logada do navegador interno do Muse",
+    "intervaloMin": 15,
+    "pararSePedirSenhaOuOutraConta": true,
+    "semConectorExterno": true,
+    "semSenhaNoApp": true,
+    "somenteContasConfirmadas": true,
+    "intervaloEditavelPeloUsuario": true,
+    "intervaloMinimoMin": 1,
+    "intervaloMaximoMin": 1440
+  }
+}

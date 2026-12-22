@@ -11,7 +11,7 @@
 <header class="topo">
   <div>
     <h1>✉️ E-mail da VM</h1>
-    <p>Somente contas editoriais configuráveis. Sem senha no app: a sincronização é automática — o agente do Muse lê e envia sozinho na sessão já logada do navegador interno e entrega as mensagens aqui.</p>
+    <p>Somente contas editoriais configuráveis. Sem senha no app: na primeira abertura, o agente do Muse procura automaticamente os e-mails logados nos navegadores do Muse, você confirma quais sincronizar, e a sincronização passa a ser automática na sessão já logada do navegador interno.</p>
   </div>
   <div class="acoes-topo">
     <button id="btn-sync" type="button">↻ Sincronizar agora</button>
@@ -24,6 +24,13 @@
     <h2>Contas editoriais</h2>
     <ul id="lista-contas" class="lista"></ul>
     <button id="btn-add-conta" type="button" class="fantasma">+ Adicionar conta editorial</button>
+
+    <h2>Contas logadas nos navegadores</h2>
+    <p class="nota">Na instalação/primeira abertura, o agente do Muse procura automaticamente todos os e-mails logados nos navegadores do Muse — sem ler senha ou código — e lista aqui. Nada sincroniza antes de você confirmar quais contas são suas e devem entrar.</p>
+    <p id="descoberta-estado" class="nota" role="status"></p>
+    <ul id="lista-descobertas" class="lista"></ul>
+    <button id="btn-confirmar-contas" type="button" class="primario" hidden>Confirmar selecionadas e sincronizar</button>
+    <button id="btn-descobrir" type="button" class="fantasma">Procurar contas logadas de novo</button>
 
     <h2>Pastas</h2>
     <ul id="lista-pastas" class="lista"></ul>
@@ -41,6 +48,11 @@
         <option value="60">1 hora</option>
       </select>
     </label>
+    <label class="filtro">Ou tempo livre (minutos)
+      <input type="number" id="sync-intervalo-livre" min="1" max="1440" step="1" value="15"
+        aria-label="Intervalo de sincronização em minutos, editável pelo usuário">
+    </label>
+    <p class="nota">O tempo escolhido fica salvo e é o intervalo que o agente respeita na sincronização automática.</p>
     <p id="sync-estado" class="nota" role="status"></p>
     <button id="btn-exportar-fila" type="button" class="fantasma">Exportar fila do agente (JSON)</button>
     <label class="fantasma arquivo">Importar mensagens do agente
